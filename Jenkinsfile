@@ -26,7 +26,7 @@ pipeline{
                     bat 'docker stop userresource-container || exit 0'
                     bat 'docker rm userresource-container || exit 0'
 
-                    bat 'docker run -d -p 5000:5000 --name userresource-container userresource-image:latest'
+                    bat 'docker run -d -p 5001:5000 --name userresource-container userresource-image:latest'
                 }
             }
         }
