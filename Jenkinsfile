@@ -1,34 +1,29 @@
 pipeline{
     agent any
-
     stages{
-
-        stage("Checkout"){
+        stage("checkout"){
             steps{
                 echo "========executing checkout========"
                 checkout scm
             }
-        }
-
-        stage("Build Docker Image"){
+        }            
+        stage("build docker image"){
             steps{
                 script{
-                    echo "========building docker image========"
-                    bat 'docker build -t userresource-image:latest .'
+                  echo "========executing settingup environment========"
+                  bat 'docker build -t flask-jenkins-sqlite-image:latest .'
                 }
             }
         }
-
+        
         stage("Deploy Docker Container"){
             steps{
                 script{
-
-                    bat 'docker stop userresource-container || exit 0'
-                    bat 'docker rm userresource-container || exit 0'
-
-                    bat 'docker run -d -p 5001:5000 --name userresource-container userresource-image:latest'
+                  bat 'docker run -d -p 9091:5000 --name flask-sqlite-container flask-jenkins-sqlite-image:latest'
                 }
             }
         }
     }
-}
+}    
+     
+ 
